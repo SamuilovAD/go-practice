@@ -37,6 +37,7 @@ func NewQuickUnion(len int) *QuickUnion {
 }
 
 // Find follows parent links until it reaches the root.
+// Time: O(logN)
 func (q *QuickUnion) Find(element int) int {
 	for element != q.parents[element] {
 		element = q.parents[element]
@@ -44,6 +45,8 @@ func (q *QuickUnion) Find(element int) int {
 
 	return element
 }
+
+// Union Time: O(logN)
 func (q *QuickUnion) Union(a, b int) {
 	rootA := q.Find(a)
 	rootB := q.Find(b)
