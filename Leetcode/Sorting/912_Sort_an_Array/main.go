@@ -120,3 +120,48 @@ func bucketSort(nums []int) {
 		pos += copy(nums[pos:], bucket)
 	}
 }
+
+// Time Complexity:
+// Best:    O(n log n)
+// Average: O(n log n)
+// Worst:   O(n²)
+//
+// Space Complexity (recursion stack):
+// Average: O(log n)
+// Worst:   O(n)
+func quickSort(nums []int, left int, right int) {
+	// Stop recursion if the subarray contains zero or one element.
+	if left >= right {
+		return
+	}
+	//partition the subarray and get the final position of the pivot.
+	pivotIndex := partition(nums, left, right)
+	// Recursively sort elements smaller than the pivot.
+	quickSort(nums, left, pivotIndex-1)
+	// Recursively sort elements greater than or equal to the pivot.
+	quickSort(nums, pivotIndex+1, right)
+}
+
+func partition(nums []int, left int, right int) int {
+	//Choose the last element as a pivot
+	pivot := nums[right]
+	// Track the next position for an element smaller than the pivot.
+	storeIndex := left
+	//Iterate through all elements except the left partition.
+	for i := left; i < right; i++ {
+		// Move smaller elements to the left partition.
+		if nums[i] < pivot {
+			// Swap the current element with the first element
+			// outside the smaller-elements partition.
+			nums[i], nums[storeIndex] = nums[storeIndex], nums[i]
+			// Expand the smaller-elements partition.
+			storeIndex++
+		}
+	}
+	// Place the pivot between the two partitions.
+	// All elements to the left are smaller than the pivot.
+	// All elements to the right are greater than or equal to it.
+	nums[storeIndex], nums[right] = nums[right], nums[storeIndex]
+	// Return the final sorted position of the pivot.
+	return storeIndex
+}
